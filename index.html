@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مركز المرتكزات - إضافة ناخب/مراقب</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root { --primary:#2c3e50; --secondary:#3498db; --success:#27ae60; --warning:#f39c12; --danger:#c0392b; --dark:#34495e; }
+    *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+    body{margin:0;background:linear-gradient(135deg,#f5f7fa 0%,#c3cfe2 100%);color:#333}
+    .container{width:92%;max-width:1100px;margin:auto;padding:20px}
+    header{position:sticky;top:0;background:linear-gradient(to right,var(--primary),var(--dark));color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.1);z-index:10}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+    .logo{display:flex;align-items:center;font-size:22px;font-weight:bold;user-select:none;cursor:pointer}
+    .logo i{margin-left:8px;color:var(--secondary)}
+    .nav-links{display:flex;list-style:none}
+    .nav-links a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;display:flex;align-items:center;margin-left:10px}
+    .nav-links a:hover{background:var(--secondary)}
+    .hero{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,#ffffff 0%,#f7fbff 100%);border:1px solid #e8f0fb;border-radius:16px;padding:14px;box-shadow:0 10px 25px rgba(0,0,0,.06); margin-top:10px}
+    .hero img{width:120px;height:120px;border-radius:12px;object-fit:cover;border:3px solid var(--secondary)}
+    @media(max-width:720px){.hero{grid-template-columns:1fr;text-align:center}.hero img{margin:auto}}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:10px;padding:12px 16px;cursor:pointer;font-weight:600}
+    .btn-success{background:linear-gradient(to right,var(--success),#2ecc71);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:20px}
+    .card{background:#fff;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.06);padding:16px;border-left:5px solid var(--secondary)}
+    .card h3{margin:0 0 10px;color:var(--dark)}
+    .form-group{margin-bottom:10px}
+    .form-group label{display:block;margin-bottom:6px;font-weight:600}
+    .form-control{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px}
+    .alert{margin:12px 0;padding:10px 12px;border-radius:10px;display:none}
+    .alert-success{display:flex;background:#d4edda;color:#155724;border:1px solid #c3e6cb}
+    /* Admin modal */
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center}
+    .modal.active{display:flex}
+    .modal-card{background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.2);width:92%;max-width:420px;padding:18px}
+    .modal-card h3{margin:0 0 10px;color:var(--primary)}
+    .modal-actions{display:flex;gap:8px;margin-top:12px}
+    .btn-primary{background:linear-gradient(to right,var(--secondary),#2e86de);color:#fff}
+    .btn-cancel{background:#e0e0e0;color:#333}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <div class="logo" id="logo"><i class="fas fa-users"></i> مركز المرتكزات</div>
+      <ul class="nav-links">
+        <li><a href="coordinators_center_min_admin.html" style="background:#3498db;"><i class="fas fa-users"></i> المرتكزات</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <img id="candidate-photo" src="assets/candidate.jpg" alt="صورة المرشحة رند صادق الربيعي">
+      <div>
+        <h2 style="margin:0 0 6px;color:var(--primary)">المرشحة رند صادق الربيعي</h2>
+        <p style="margin:0;color:#34495e">الصورة ثابتة للجميع من <code>assets/candidate.jpg</code>. (لا حاجة للتعيين اليدوي)</p>
+      </div>
+    </div>
+
+    <div>
+      <h2 style="margin:16px 0 8px;color:var(--primary)"><i class="fas fa-bullseye"></i> إضافة سريعة: ناخب / مراقب</h2>
+      <div id="ok" class="alert alert-success"><i class="fas fa-check-circle" style="margin-left:8px"></i><span>تم</span></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><i class="fas fa-user-plus"></i> إضافة ناخب</h3>
+        <div class="form-group"><label>الاسم</label><input id="v-name" class="form-control" placeholder="الاسم الكامل"></div>
+        <div class="form-group"><label>رقم البطاقة</label><input id="v-id" class="form-control" placeholder="مثال: 1234567890"></div>
+        <div class="form-group"><label>المنطقة</label><input id="v-region" class="form-control" placeholder="المحافظة - القضاء"></div>
+        <div class="form-group"><label>رقم الهاتف</label><input id="v-phone" class="form-control" placeholder="07XXXXXXXXX"></div>
+        <div class="form-group"><label>المحطة</label><input id="v-station" class="form-control" placeholder="اسم المركز/المحطة"></div>
+        <div class="form-group"><label>الحالة</label><select id="v-status" class="form-control"><option>نشط</option><option>معلق</option></select></div>
+        <div class="form-group"><label>صورة بطاقة الناخب (اختياري)</label><input id="v-idcard" type="file" class="form-control" accept="image/*"></div>
+        <button id="v-add" class="btn btn-success"><i class="fas fa-check"></i> إضافة</button>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-eye"></i> إضافة مراقب</h3>
+        <div class="form-group"><label>الاسم</label><input id="o-name" class="form-control"></div>
+        <div class="form-group"><label>رقم الهاتف</label><input id="o-phone" class="form-control"></div>
+        <div class="form-group"><label>رقم المعرف</label><input id="o-id" class="form-control" placeholder="OB-XXX"></div>
+        <div class="form-group"><label>المنطقة</label><input id="o-region" class="form-control"></div>
+        <div class="form-group"><label>الحالة</label><select id="o-status" class="form-control"><option>نشط</option><option>غير نشط</option></select></div>
+        <button id="o-add" class="btn btn-success"><i class="fas fa-check"></i> إضافة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Password Modal -->
+  <div class="modal" id="admin-modal">
+    <div class="modal-card">
+      <h3><i class="fas fa-lock"></i> دخول المشرف</h3>
+      <p style="margin:6px 0 10px;color:#555">أدخل كلمة السر لفتح مركز العمليات.</p>
+      <input id="admin-pass" type="password" class="form-control" placeholder="كلمة السر">
+      <small style="color:#777">لتغيير الكلمة: اكتب <b>set:كلمة-جديدة</b> ثم اضغط حفظ.</small>
+      <div class="modal-actions">
+        <button id="admin-ok" class="btn btn-primary"><i class="fas fa-unlock"></i> حفظ / دخول</button>
+        <button id="admin-cancel" class="btn btn-cancel"><i class="fas fa-xmark"></i> إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ok = (msg)=>{ const el=document.getElementById('ok'); el.style.display='flex'; el.lastElementChild.textContent=msg; setTimeout(()=>el.style.display='none',1800); };
+    let voters = JSON.parse(localStorage.getItem('voters')||"[]");
+    let observers = JSON.parse(localStorage.getItem('observers')||"[]");
+    function saveAll(){ localStorage.setItem('voters',JSON.stringify(voters)); localStorage.setItem('observers',JSON.stringify(observers)); window.dispatchEvent(new Event('storage')); }
+
+    const fileToDataURL=(file, cb)=>{ const r=new FileReader(); r.onload=e=>cb(null,e.target.result); r.onerror=()=>cb(new Error('read error')); r.readAsDataURL(file); };
+
+    document.getElementById('v-add').addEventListener('click',()=>{
+      const f=document.getElementById('v-idcard').files[0];
+      const v={name:val('v-name'), id:val('v-id'), region:val('v-region'), phone:val('v-phone'), station:val('v-station'), status:val('v-status'), idCardPhoto:""};
+      if(!v.name){ alert('الاسم مطلوب'); return; }
+      if(f){ fileToDataURL(f,(err,url)=>{ if(!err) v.idCardPhoto=url; voters.push(v); saveAll(); ok('تم إضافة ناخب'); clearV(); }); }
+      else { voters.push(v); saveAll(); ok('تم إضافة ناخب'); clearV(); }
+    });
+
+    document.getElementById('o-add').addEventListener('click',()=>{
+      const o={name:val('o-name'), phone:val('o-phone'), id:val('o-id'), region:val('o-region'), status:val('o-status')};
+      if(!o.name){ alert('الاسم مطلوب'); return; }
+      observers.push(o); saveAll(); ok('تم إضافة مراقب'); clearO();
+    });
+
+    function val(id){ return (document.getElementById(id).value||'').trim(); }
+    function clearV(){ ['v-name','v-id','v-region','v-phone','v-station','v-status','v-idcard'].forEach(id=>{ const el=document.getElementById(id); el.value = (el.tagName==='SELECT'?'نشط':''); }); }
+    function clearO(){ ['o-name','o-phone','o-id','o-region','o-status'].forEach(id=>{ const el=document.getElementById(id); el.value = (el.tagName==='SELECT'?'نشط':''); }); }
+
+    // Hidden Admin Access
+    const PASSWORD_DEFAULT = localStorage.getItem('opsPass') || '077193';
+    const getPass = ()=> localStorage.getItem('opsPass') || '077193';
+    const setPass = (p)=> localStorage.setItem('opsPass', p);
+    const adminModal = document.getElementById('admin-modal');
+    const adminPassInput = document.getElementById('admin-pass');
+    document.getElementById('admin-cancel').onclick = ()=> adminModal.classList.remove('active');
+    document.getElementById('admin-ok').onclick = ()=> {
+      const v = adminPassInput.value.trim();
+      if (!v) return;
+      if (v.toLowerCase().startsWith('set:')) {
+        const np = v.slice(4).trim();
+        if (!np) { alert('أدخل كلمة جديدة بعد set:'); return; }
+        setPass(np); alert('تم تغيير كلمة السر'); adminPassInput.value=''; return;
+      }
+      if (v === getPass()) {
+        window.location.href = 'operations_center_candidate_ready.html';
+      } else { alert('كلمة السر غير صحيحة'); }
+    };
+    let clickCount = 0, clickTimer=null;
+    document.getElementById('logo').addEventListener('click', ()=>{
+      clickCount++; clearTimeout(clickTimer);
+      clickTimer = setTimeout(()=>{ clickCount=0; }, 800);
+      if (clickCount >= 5) { clickCount = 0; adminModal.classList.add('active'); setTimeout(()=>adminPassInput.focus(),50); }
+    });
+    window.addEventListener('keydown', (e)=>{
+      if ((e.ctrlKey||e.metaKey) && e.altKey && (e.key==='o' || e.key==='O')) {
+        e.preventDefault(); adminModal.classList.add('active'); setTimeout(()=>adminPassInput.focus(),50);
+      }
+    });
+    if (new URLSearchParams(location.search).has('admin')) { adminModal.classList.add('active'); setTimeout(()=>adminPassInput.focus(),50); }
+  </script>
+</body>
+</html>
